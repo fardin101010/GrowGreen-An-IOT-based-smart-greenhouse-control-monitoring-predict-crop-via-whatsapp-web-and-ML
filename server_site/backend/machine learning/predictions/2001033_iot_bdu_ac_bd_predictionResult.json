@@ -1,0 +1,65 @@
+{
+  "crop": {
+    "growth_percent": 40.24,
+    "suggestion": "Poor"
+  },
+  "weather": "Very Rainy",
+  "microclimate": "Tropical",
+  "gas_level": "Safe",
+  "fire_risk": "Low",
+  "metrics": {
+    "model": "xgboost",
+    "test": {
+      "MAE": 10.9911,
+      "RMSE": 11.4195,
+      "R2": -2.1558,
+      "MAPE": 38.11,
+      "R2_accuracy": 0.0,
+      "MAE_accuracy": 89.01
+    },
+    "n_train": 213,
+    "n_test": 54,
+    "top_features": [
+      {
+        "feature": "temperature",
+        "importance": 0.0
+      },
+      {
+        "feature": "humidity",
+        "importance": 0.0
+      },
+      {
+        "feature": "soilMoisture",
+        "importance": 0.0
+      },
+      {
+        "feature": "gas",
+        "importance": 0.0
+      },
+      {
+        "feature": "light",
+        "importance": 0.0
+      },
+      {
+        "feature": "darkness_pct",
+        "importance": 0.0
+      },
+      {
+        "feature": "vpd_kpa",
+        "importance": 0.0
+      },
+      {
+        "feature": "dew_point_c",
+        "importance": 0.0
+      },
+      {
+        "feature": "led1",
+        "importance": 0.0
+      },
+      {
+        "feature": "led2",
+        "importance": 0.0
+      }
+    ]
+  }
+}

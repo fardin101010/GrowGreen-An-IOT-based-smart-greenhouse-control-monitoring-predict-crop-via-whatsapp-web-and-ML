@@ -1,0 +1,112 @@
+/* App.css */
+@import "tailwindcss";
+
+/* ---- Theme tokens ---- */
+@theme {
+  --color-brand: #22c55e; /* emerald-500 */
+  --color-brand-2: #86efac; /* emerald-300 */
+
+  --radius-2xl: 1rem;
+  --shadow-glow: 0 0 0 2px
+      color-mix(in oklch, var(--color-brand) 18%, transparent),
+    0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Global base ---- */
+:root {
+  color-scheme: dark;
+}
+body {
+  @apply bg-black text-white antialiased;
+  overflow-x: hidden;
+}
+a {
+  @apply text-white/80 transition-colors hover:text-white;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-brand);
+}
+
+/* ---- Reusable helpers ---- */
+.card {
+  @apply rounded-2xl border border-white/10 bg-black/40 backdrop-blur;
+}
+.glass {
+  @apply rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur;
+}
+.container-tight {
+  @apply mx-auto max-w-7xl px-4;
+}
+.section-pad {
+  @apply py-16 md:py-24;
+}
+.chip {
+  @apply rounded-full bg-white/5 px-2 py-1 text-xs text-white/70;
+}
+h1,
+h2,
+h3,
+h4 {
+  @apply tracking-tight;
+}
+p {
+  @apply text-white/70;
+}
+
+/* ---- Buttons (no base .btn; no @apply of custom classes) ---- */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm transition font-medium text-black;
+  background: var(--color-brand);
+  box-shadow: var(--shadow-glow);
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm transition border border-white/10 bg-white/5 hover:bg-white/10 text-white;
+}
+
+/* ---- Optional auras ---- */
+.auras {
+  @apply pointer-events-none fixed inset-0 -z-10;
+}
+.aura {
+  @apply absolute blur-3xl rounded-full;
+}
+.aura--brand {
+  background: color-mix(in oklch, var(--color-brand) 22%, transparent);
+}
+.aura--brand2 {
+  background: color-mix(in oklch, var(--color-brand-2) 22%, transparent);
+}
+
+/* ---- Extra polish: selection & scrollbars ---- */
+
+/* Selection (Chromium/Safari/Edge) */
+::selection {
+  background: color-mix(in oklch, var(--color-brand) 35%, transparent);
+  color: #000;
+}
+/* Selection (Firefox) */
+::-moz-selection {
+  background: color-mix(in oklch, var(--color-brand) 35%, transparent);
+  color: #000;
+}
+
+/* Scrollbars (Chromium/Safari/Edge) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--color-brand) 40%, #222);
+  border-radius: 999px;
+}
+
+/* Scrollbars (Firefox) */
+* {
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: color-mix(in oklch, var(--color-brand) 40%, #222)
+    rgba(255, 255, 255, 0.05); /* thumb track */
+}
